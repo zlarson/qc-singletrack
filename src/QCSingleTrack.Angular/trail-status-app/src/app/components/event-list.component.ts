@@ -39,24 +39,29 @@ import { statusDotClass } from '../models/trail-status';
       }
 
       @if (upcoming.length) {
-        <ul class="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           @for (event of upcoming; track event.id; let first = $first) {
-            <li>
-              @if (first) {
-                <p class="mb-2 px-1 text-xs font-medium uppercase tracking-[0.12em] text-brand">Next up</p>
-              }
+            <li class="flex">
               <a [routerLink]="['/events', event.id]"
-                 class="group block overflow-hidden rounded-3xl bg-card/90 ring-paper/15 transition hover:ring-1 active:scale-[0.99]">
-                @if (poster(event); as src) {
-                  <img [src]="src" [alt]="event.title + ' poster'" loading="lazy" class="block w-full bg-line/40">
-                }
+                 class="group flex w-full flex-col overflow-hidden rounded-3xl bg-card/90 ring-paper/15 transition hover:ring-1 active:scale-[0.99]">
+                <!-- Phones show each poster at its own shape. In the grid every poster gets the same frame so the
+                     stubs line up; the image fits inside it and a blurred copy fills the gaps. -->
+                <div class="relative overflow-hidden bg-line/40 sm:aspect-[4/3]">
+                  @if (poster(event); as src) {
+                    <img [src]="src" alt="" class="absolute inset-0 hidden size-full scale-110 object-cover opacity-40 blur-2xl sm:block">
+                    <img [src]="src" [alt]="event.title + ' poster'" loading="lazy" class="relative block w-full sm:size-full sm:object-contain">
+                  }
+                </div>
                 <!-- Ticket stub -->
-                <div class="flex items-center gap-3.5 border-t border-dashed border-paper/15 px-4 py-3">
+                <div class="flex flex-1 items-center gap-3.5 border-t border-dashed border-paper/15 px-4 py-3">
                   <div class="w-11 shrink-0 border-r border-line pr-3 text-center leading-none">
                     <div class="text-[11px] font-medium uppercase tracking-wider text-brand">{{ month(event) }}</div>
                     <div class="mt-1 text-2xl font-medium">{{ day(event) }}</div>
                   </div>
                   <div class="min-w-0 flex-1">
+                    @if (first) {
+                      <div class="text-[11px] font-medium uppercase tracking-[0.12em] text-brand">Next up</div>
+                    }
                     <div class="pt-0.5 font-display text-sm leading-snug uppercase tracking-[0.05em]">{{ event.title }}</div>
                     <div class="flex items-center gap-1.5 truncate text-xs text-dim">
                       @if (trailFor(event); as trail) {
