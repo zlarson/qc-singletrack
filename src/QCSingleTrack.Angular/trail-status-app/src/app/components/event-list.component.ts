@@ -81,7 +81,7 @@ import { statusDotClass } from '../models/trail-status';
       }
 
       @if (past.length) {
-        <h2 class="mt-10 mb-3 px-1 text-xs font-medium uppercase tracking-[0.12em] text-dim">Past races</h2>
+        <h2 class="mt-10 mb-3 px-1 text-xs font-medium uppercase tracking-[0.12em] text-dim">{{ now.getFullYear() }} past races</h2>
         <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           @for (event of past; track event.id) {
             <li>

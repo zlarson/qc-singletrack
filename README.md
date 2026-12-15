@@ -212,7 +212,7 @@ to add the event; it follows the [`add-event` skill](.claude/skills/add-event/SK
    - `trailId` is the number in the trail's link (`/trails/<id>`).
 3. Push to `main`. The site deploys in about 2 minutes.
 
-A race drops off the site a week after race day, so old entries can stay in the file.
+Past races stay on the site through the end of the year they ran in, so old entries can stay in the file.
 
 ---
 

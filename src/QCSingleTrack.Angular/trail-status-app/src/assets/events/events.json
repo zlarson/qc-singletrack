@@ -1,5 +1,23 @@
 [
   {
+    "id": "river-valley-slayer-enduro-2026",
+    "title": "River Valley Slayer Enduro",
+    "date": "2026-10-11T10:00",
+    "poster": "river-valley-slayer-enduro-2026.jpg",
+    "registerUrl": "https://www.bikereg.com/riverslayerilliniwek",
+    "trailId": 4,
+    "description": "Part of the Ruckus on the Rivers enduro series. You get two shots at four downhill runs at Illiniwek; best time wins. Lunch is included with race entry, and rider entry is capped at 75.\n\nTrails are open Saturday to practice the race stages. Pre-riding the two downhill runs on the uphill climb sections is only available 3–5 PM on Saturday, October 10, while volunteers secure those sections.\n\nRace day: check-in 9–9:45 AM, riders' meeting 9:50 AM, race start 10:00 AM. Lunch is served from 11:15 AM; non-racers are asked for a donation.\n\nCamping is available at Illiniwek Forest Preserve, right across the road from the trails (first come, first served), and at Fisherman's Corner just down the road."
+  },
+  {
+    "id": "sunderbruch-20-2026",
+    "title": "Sunderbruch 20",
+    "date": "2026-10-31T10:00",
+    "poster": "sunderbruch-20-2026.jpg",
+    "registerUrl": null,
+    "trailId": 2,
+    "description": "Kick off Halloween by taking Duston's Sunderbruch-20 Challenge! Open to all ages and skill levels: ride anytime between 10 AM and 2 PM, choose your own route, and log 20 miles. Show Duston your completed ride to earn the exclusive Sunderbruch-20 Challenge sticker.\n\nNo registration and no entry fee. Bring the family and a dish to share for a casual potluck; FORC will be grilling hot dogs.\n\nNot riding? Take a hike and enjoy the fall colors."
+  },
+  {
     "id": "magic-island-mayhem-2026",
     "title": "Magic Island Mayhem",
     "date": "2026-12-12T08:00",

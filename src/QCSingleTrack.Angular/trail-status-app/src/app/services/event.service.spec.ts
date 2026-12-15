@@ -16,9 +16,13 @@ describe('event dates', () => {
     expect(isPast(race, at('2027-01-31T00:01'))).toBe(true);
   });
 
-  it('stays listed for a week after race day, then drops off', () => {
+  it('stays listed through the end of the year it ran, then drops off', () => {
     expect(isStillListed(race, at('2027-01-31T12:00'))).toBe(true);
-    expect(isStillListed(race, at('2027-02-06T23:59'))).toBe(true);
-    expect(isStillListed(race, at('2027-02-07T00:01'))).toBe(false);
+    expect(isStillListed(race, at('2027-12-31T23:59'))).toBe(true);
+    expect(isStillListed(race, at('2028-01-01T00:01'))).toBe(false);
+  });
+
+  it('keeps next year\'s races listed', () => {
+    expect(isStillListed(race, at('2026-12-15T12:00'))).toBe(true);
   });
 });
