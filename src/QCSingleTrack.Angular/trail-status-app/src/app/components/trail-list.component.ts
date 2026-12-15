@@ -2,8 +2,10 @@ import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, DestroyRef, Elem
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DecimalPipe, Location } from '@angular/common';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TrailService } from '../services/trail.service';
+import { EventService, countdown, eventStart, isPast, posterUrl } from '../services/event.service';
+import { RaceEvent } from '../models/race-event.model';
 import { MapService } from '../services/map.service';
 import { RegionalWeatherService } from '../services/regional-weather.service';
 import { BackdropService } from '../services/backdrop.service';
@@ -22,12 +24,13 @@ interface RainDay {
 
 @Component({
   selector: 'app-trail-list',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, RouterLink],
   templateUrl: './trail-list.component.html',
   changeDetection: ChangeDetectionStrategy.Eager
 })
 export class TrailListComponent implements OnInit, OnDestroy {
   private readonly trailService = inject(TrailService);
+  private readonly eventService = inject(EventService);
   private readonly mapService = inject(MapService);
   private readonly regionalWeather = inject(RegionalWeatherService);
   private readonly backdrop = inject(BackdropService);
@@ -75,6 +78,7 @@ export class TrailListComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadTrails();
+    this.eventService.load();
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       const id = params.get('id');
       this.routeTrailId = id ? parseInt(id, 10) : null;
@@ -290,6 +294,21 @@ export class TrailListComponent implements OnInit, OnDestroy {
   rainBarHeight(inches: number): number {
     const max = Math.max(1, ...this.selectedRain.map(d => d.inches));
     return inches > 0 ? Math.max(6, Math.round((inches / max) * 48)) : 3;
+  }
+
+  /** Races still to come at this trail, soonest first. */
+  upcomingEvents(trail: TrailDto): RaceEvent[] {
+    const now = new Date();
+    return (this.eventService.events() ?? []).filter(e => e.trailId === trail.trailId && !isPast(e, now));
+  }
+
+  readonly posterUrl = posterUrl;
+
+  /** "Jan 30, 2027 · in 46 days", the countdown only when it's close. */
+  eventWhen(event: RaceEvent): string {
+    const date = eventStart(event).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const soon = countdown(event);
+    return soon ? `${date} · ${soon}` : date;
   }
 
   directionsUrl(trail: TrailDto): string {

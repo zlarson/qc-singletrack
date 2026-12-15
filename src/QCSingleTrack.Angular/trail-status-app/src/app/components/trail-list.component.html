@@ -113,7 +113,7 @@
             <span><i class="fa-solid fa-sun mr-1.5 text-dim"></i>Sunset {{ formatTime(weather.today.sunset) }}</span>
             <span><i class="fa-solid fa-droplet mr-1.5 text-dim"></i>{{ selectedRainTotal | number: '1.0-2' }}" in {{ selectedRain.length }} days</span>
           </div>
-          <p class="mt-4 mb-2 text-xs text-dim">Rain by day</p>
+          <p class="mt-4 mb-2 text-xs font-medium uppercase tracking-[0.12em] text-dim">Rain by day</p>
           <div class="flex h-24 items-end gap-2">
             @for (day of selectedRain; track day.label) {
               <div class="flex flex-1 flex-col items-center gap-1">
@@ -146,6 +146,30 @@
           }
         </button>
       </div>
+
+      <!-- Upcoming events here -->
+      @if (upcomingEvents(trail); as races) {
+        @if (races.length) {
+          <h3 class="mt-6 mb-2 text-xs font-medium uppercase tracking-[0.12em] text-dim">Upcoming events</h3>
+          <ul class="grid gap-2">
+            @for (event of races; track event.id) {
+              <li>
+                <a [routerLink]="['/events', event.id]"
+                   class="flex items-center gap-3 rounded-2xl bg-card p-2 pr-4 transition hover:bg-line">
+                  @if (posterUrl(event); as src) {
+                    <img [src]="src" alt="" loading="lazy" class="h-14 w-11 shrink-0 rounded-lg object-cover">
+                  }
+                  <div class="min-w-0 flex-1">
+                    <div class="truncate font-display text-xs uppercase tracking-[0.05em]">{{ event.title }}</div>
+                    <div class="text-xs text-dim">{{ eventWhen(event) }}</div>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-xs text-dim"></i>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      }
 
       <!-- Photos -->
       @if (trail.photos?.length) {
