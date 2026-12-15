@@ -59,7 +59,7 @@ Always store a copy in `src/assets/events/`; never hotlink someone else's server
 - `date`: `YYYY-MM-DD`, or `YYYY-MM-DDTHH:mm` (24-hour local time) when there's a start time.
 - `trailId`: the trail's ID from the API (the number in `/trails/<id>`).
 - `description`: plain text; a blank line (`\n\n`) starts a new paragraph.
-- Keep the array sorted by date. Old events can stay: a race drops off the site two days after race day.
+- Keep the array sorted by date. Old events can stay: a race drops off the site a week after race day.
 
 The model is `RaceEvent` in `src/app/models/race-event.model.ts`.
 

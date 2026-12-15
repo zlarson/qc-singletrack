@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { RaceEvent } from '../models/race-event.model';
 
 /** Days a race stays on the site after it happens, for people looking up results or info. */
-const DAYS_SHOWN_AFTER = 2;
+const DAYS_SHOWN_AFTER = 7;
 
 /**
  * Events ship with the site as a static file (src/assets/events/events.json), so they load instantly

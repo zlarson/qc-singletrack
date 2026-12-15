@@ -1,5 +1,14 @@
 [
   {
+    "id": "magic-island-mayhem-2026",
+    "title": "Magic Island Mayhem",
+    "date": "2026-12-12T08:00",
+    "poster": "magic-island-mayhem-2026.jpg",
+    "registerUrl": null,
+    "trailId": 1,
+    "description": "Fat bike, trail run and duathlon on Sylvan Island. $35.\n\nWe are going to try something a little different! Moving the infamous Magic Island Mayhem to December. Hopefully we will have some snow on the ground! Who knows. Either way, plan on a great time on the world's most resilient trail system.\n\nAs always, this is a not-for-profit event. All the money will go to help get more kids out on bikes and onto the trails."
+  },
+  {
     "id": "frozen-fat-fondo-fest-2027",
     "title": "Frozen Fat Fondo Fest",
     "date": "2027-01-30T11:00",
@@ -7,6 +16,15 @@
     "registerUrl": "https://www.bikereg.com/78132",
     "trailId": 20,
     "description": "Get ready for an unforgettable day of fat bike fun! Join FORC as we kick off our 30th anniversary year with a lively winter celebration at the 4XF.\n\nSolo and relay fondo categories for adults and riders under 18, all starting at 11:00 AM. Prices go up January 25, and registration closes January 29 at 5:00 PM.\n\nFORC's Luck of the Draw fundraiser runs all day, with every dollar going to the trails. Volunteers are always welcome, no experience necessary."
+  },
+  {
+    "id": "sylvan-island-stampede-2027",
+    "title": "Sylvan Island Stampede",
+    "date": "2027-04-10T08:00",
+    "poster": "sylvan-island-stampede-2027.jpg",
+    "registerUrl": null,
+    "trailId": 1,
+    "description": "Who doesn't love a little urban island singletrack? This course is tight, twisty and guaranteed to put a grin on your face: rocks, roots, concrete rubble, bricks, old building foundations and enough slag to keep things interesting. Not much elevation, but who needs hills when you've got a nonstop maze of corners, twists and turns?\n\nAnd for those who joined last year: the Troll Bridge is back!\n\nThe race permit is pending. Registration opens once it's approved."
   },
   {
     "id": "great-scott-dirt-fest-2027",
