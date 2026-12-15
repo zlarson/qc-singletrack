@@ -7,6 +7,8 @@ export const routes: Routes = [
   { path: 'trails/:id', component: TrailListComponent },
   { path: 'trails', redirectTo: '' },
   { path: 'trail/:id', redirectTo: 'trails/:id' },
+  { path: 'events', loadComponent: () => import('./components/event-list.component').then(m => m.EventListComponent) },
+  { path: 'events/:id', loadComponent: () => import('./components/event-detail.component').then(m => m.EventDetailComponent) },
   { path: '**', redirectTo: '' }
 ];
 
