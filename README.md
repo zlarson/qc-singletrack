@@ -174,6 +174,48 @@ Typical workflow:
 
 ---
 
+## Adding an event
+
+Races on the Events page (`/events`) are static files in the Angular app: a poster image and an entry in
+[`src/assets/events/events.json`](src/QCSingleTrack.Angular/trail-status-app/src/assets/events/events.json).
+The easiest way is to give Claude Code the event's link (BikeReg, Facebook) or a screenshot of the flyer and ask it
+to add the event; it follows the [`add-event` skill](.claude/skills/add-event/SKILL.md).
+
+**What to collect**
+
+- **Poster image**: a flyer, logo or banner, any shape.
+- **Title**: without the year ("Frozen Fat Fondo Fest").
+- **Date**, plus the **start time** if there is one.
+- **Trail** it's held on.
+- **Registration link**, if it's open yet (the Register button stays hidden until there is one).
+- **Description**: a few short paragraphs (optional).
+
+**By hand**
+
+1. Save the poster to `src/assets/events/<id>.jpg`, under about 1200px wide and 150 KB.
+2. Add an entry to `events.json`, keeping the list sorted by date:
+
+   ```json
+   {
+     "id": "great-scott-dirt-fest-2027",
+     "title": "Great Scott Dirt Fest",
+     "date": "2027-06-19",
+     "poster": "great-scott-dirt-fest-2027.jpg",
+     "registerUrl": null,
+     "trailId": 3,
+     "description": "First paragraph.\n\nSecond paragraph."
+   }
+   ```
+
+   - `id` becomes the shareable link (`/events/<id>`); never change it once shared.
+   - `date` is `YYYY-MM-DD`, or `YYYY-MM-DDTHH:mm` (24-hour, local time) with a start time.
+   - `trailId` is the number in the trail's link (`/trails/<id>`).
+3. Push to `main`. The site deploys in about 2 minutes.
+
+A race drops off the site two days after race day, so old entries can stay in the file.
+
+---
+
 ## Operational notes
 
 - Scraper timer schedule is defined in the Function trigger attribute.
