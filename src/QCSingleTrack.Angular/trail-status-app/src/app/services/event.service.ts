@@ -2,6 +2,9 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { RaceEvent } from '../models/race-event.model';
 
+/** Days a race stays on the site after it happens, for people looking up results or info. */
+const DAYS_SHOWN_AFTER = 2;
+
 /**
  * Events ship with the site as a static file (src/assets/events/events.json), so they load instantly
  * from the CDN instead of waiting on the API to wake up. Adding an event is a commit to main.
@@ -22,7 +25,14 @@ export class EventService {
     this.requested = true;
     this.failed.set(false);
     this.http.get<RaceEvent[]>('assets/events/events.json').subscribe({
-      next: events => this.events.set([...(events ?? [])].sort((a, b) => a.date.localeCompare(b.date))),
+      next: events => {
+        const now = new Date();
+        this.events.set(
+          (events ?? [])
+            .filter(e => isStillListed(e, now))
+            .sort((a, b) => a.date.localeCompare(b.date))
+        );
+      },
       error: err => {
         this.requested = false;
         this.failed.set(true);
@@ -49,6 +59,11 @@ export function daysUntil(event: RaceEvent, now = new Date()): number {
   const start = eventStart(event);
   const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   return Math.round((day(start) - day(now)) / 86_400_000);
+}
+
+/** Races drop off the site (list and deep link) once they're more than DAYS_SHOWN_AFTER days past. */
+export function isStillListed(event: RaceEvent, now = new Date()): boolean {
+  return daysUntil(event, now) >= -DAYS_SHOWN_AFTER;
 }
 
 /** An event stays "upcoming" through the end of its day. */
