@@ -23,7 +23,7 @@ import { statusDetail, statusDotClass } from '../models/trail-status';
           @if (poster(event); as src) {
             <!-- On phones the poster is capped so the date and Register button show without scrolling;
                  a blurred copy fills the sides. Tapping opens the full-size image. -->
-            <a [href]="src" target="_blank" rel="noopener" class="relative block overflow-hidden rounded-3xl bg-card/90 lg:sticky lg:top-20"
+            <a [href]="src" target="_blank" rel="noopener" class="relative block overflow-hidden rounded-3xl border-[5px] border-white bg-white lg:sticky lg:top-20 lg:border-[7px]"
                aria-label="Open the full-size poster">
               <img [src]="src" alt="" class="absolute inset-0 size-full scale-110 object-cover opacity-40 blur-2xl lg:hidden">
               <img [src]="src" [alt]="event.title + ' poster'" class="relative mx-auto block max-h-[55vh] w-auto max-w-full lg:max-h-none lg:w-full">

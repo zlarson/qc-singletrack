@@ -221,7 +221,7 @@
       </button>
     }
     <figure (click)="$event.stopPropagation()" class="max-h-[90vh] max-w-6xl animate-scale-in">
-      <img [src]="selectedImage.photoUrl" [alt]="selectedImage.caption || selectedTrail.trailName" class="max-h-[82vh] max-w-full rounded-xl object-contain">
+      <img [src]="selectedImage.photoUrl" [alt]="selectedImage.caption || selectedTrail.trailName" class="mx-auto block max-h-[82vh] max-w-full border-8 border-white bg-white object-contain shadow-2xl shadow-black/60 md:border-[16px]">
       <figcaption class="mt-3 text-center text-sm text-dim">
         @if (selectedImage.caption) {
           <span class="text-paper">{{ selectedImage.caption }} · </span>
