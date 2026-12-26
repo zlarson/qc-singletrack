@@ -13,7 +13,7 @@ import { statusDetail, statusDotClass } from '../models/trail-status';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <div class="mx-auto max-w-6xl px-3 pb-[calc(env(safe-area-inset-bottom)+2rem)] lg:px-4">
+    <div class="mx-auto max-w-6xl px-3 pt-6 pb-[calc(env(safe-area-inset-bottom)+2rem)] lg:px-4">
       <a routerLink="/events" class="inline-flex items-center gap-2 px-1 py-3 text-sm text-dim hover:text-paper">
         <i class="fa-solid fa-arrow-left text-xs"></i> All events
       </a>
