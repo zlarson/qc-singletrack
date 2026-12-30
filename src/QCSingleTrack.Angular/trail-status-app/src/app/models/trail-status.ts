@@ -5,8 +5,8 @@ const STALE_SINCE_DAYS = 60;
 
 const STATUS_ORDER: Record<TrailStatus, number> = {
   Open: 0,
-  Caution: 1,
-  'Freeze/Thaw': 2,
+  'Freeze/Thaw': 1,
+  Caution: 2,
   Closed: 3
 };
 

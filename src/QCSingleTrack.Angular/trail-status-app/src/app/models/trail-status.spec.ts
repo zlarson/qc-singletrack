@@ -1,4 +1,4 @@
-import { countsAsOpen, openCountClass } from './trail-status';
+import { byStatusThenName, countsAsOpen, openCountClass } from './trail-status';
 import { TrailDto, TrailStatus } from './trail-dto.model';
 
 const trail = (currentStatus: TrailStatus | null) => ({ trailName: 'Test', currentStatus }) as TrailDto;
@@ -27,5 +27,12 @@ describe('openCountClass', () => {
 
   it('is green when nothing is open', () => {
     expect(openCountClass([trail('Closed')])).toBe('text-status-open');
+  });
+});
+
+describe('byStatusThenName', () => {
+  it('lists open, then freeze/thaw, then caution, then closed', () => {
+    const sorted = [trail('Closed'), trail('Caution'), trail('Freeze/Thaw'), trail('Open')].sort(byStatusThenName);
+    expect(sorted.map(t => t.currentStatus)).toEqual(['Open', 'Freeze/Thaw', 'Caution', 'Closed']);
   });
 });
