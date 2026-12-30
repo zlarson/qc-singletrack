@@ -3,11 +3,10 @@ import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { RegionalWeatherService } from '../services/regional-weather.service';
-import { HolidayLightsComponent, holidayLightsSeason } from './holiday-lights.component';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterModule, HolidayLightsComponent],
+  imports: [RouterModule],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <header
@@ -33,9 +32,6 @@ import { HolidayLightsComponent, holidayLightsSeason } from './holiday-lights.co
           </span>
         }
       </nav>
-      @if (holidayLights) {
-        <app-holiday-lights />
-      }
     </header>
   `
 })
@@ -53,7 +49,6 @@ export class HeaderComponent implements OnDestroy {
     { initialValue: window.location.pathname.startsWith('/events') }
   );
   private now = new Date();
-  readonly holidayLights = holidayLightsSeason(this.now);
   private readonly clockTimer = setInterval(() => (this.now = new Date()), 60_000);
 
   /** The bar stays see-through over the top of the page and turns solid once content scrolls under it. */
