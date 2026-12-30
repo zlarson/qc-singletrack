@@ -12,7 +12,7 @@ import { BackdropService } from '../services/backdrop.service';
 import { cacheTrails, readCachedTrails } from '../services/trail-cache';
 import { TrailDto, TrailPhotoDto } from '../models/trail-dto.model';
 import { DayWeatherDto, WeatherDto } from '../models/weather-dto.model';
-import { byStatusThenName, statusDetail, statusDotClass, statusOf, statusSince, statusTextClass } from '../models/trail-status';
+import { byStatusThenName, countsAsOpen, openCountClass, statusDetail, statusDotClass, statusOf, statusSince, statusTextClass } from '../models/trail-status';
 
 /** Matches Tailwind's lg breakpoint, where details sit beside the list instead of in a sheet. */
 const DESKTOP_MIN_WIDTH = 1024;
@@ -150,7 +150,11 @@ export class TrailListComponent implements OnInit, OnDestroy {
   // ---- List ----
 
   get openCount(): number {
-    return this.trails.filter(t => statusOf(t) === 'Open').length;
+    return this.trails.filter(countsAsOpen).length;
+  }
+
+  get openCountClass(): string {
+    return openCountClass(this.trails);
   }
 
   /** How old the cached list is, e.g. "2 hours ago". */

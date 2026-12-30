@@ -29,6 +29,19 @@ export function statusOf(trail: TrailDto): TrailStatus {
   return trail.currentStatus ?? 'Open';
 }
 
+/** Freeze/thaw trails are rideable while the ground is frozen, so they count toward the open total. */
+export function countsAsOpen(trail: TrailDto): boolean {
+  const status = statusOf(trail);
+  return status === 'Open' || status === 'Freeze/Thaw';
+}
+
+/** Color of the open count: green, or a green-to-blue gradient when it includes freeze/thaw trails. */
+export function openCountClass(trails: TrailDto[]): string {
+  return trails.some(t => statusOf(t) === 'Freeze/Thaw')
+    ? 'bg-linear-to-br from-status-open from-25% to-status-freeze to-75% bg-clip-text text-transparent'
+    : 'text-status-open';
+}
+
 export function isMonitored(trail: TrailDto): boolean {
   return !!trail.currentStatus;
 }
